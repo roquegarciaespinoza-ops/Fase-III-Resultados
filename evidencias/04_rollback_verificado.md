@@ -1,0 +1,2 @@
+# Rollback verificado
+Fuente: ZIP rollback-evidence, cinco archivos inspeccionados. current-health y rollback-health: status ok, modo academico, motor tesseract-baseline. Imagen actual sha256:000d076596c5c23416a74cfc8515de971805bc5ed04ce708c0fc382a53ed60cb; restaurada sha256:3799fce7749f89bf814428ee6aeea6b4e631282b108ecb7f14452703655579af. result.txt: Rollback verified. Restauración entre imágenes distintas comprobada en entorno simulado; no prueba continuidad sin interrupciones ni reconciliación continua.
