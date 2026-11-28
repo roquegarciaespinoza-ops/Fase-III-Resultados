@@ -12,3 +12,6 @@ ZIP con enlace Git, PDF del pipeline, PDF de operación, portfolio PDF/PPTX y vi
 
 ## Actualización de cierre
 Pipeline: CI, pruebas, versión, despliegue y reconciliación bajo demanda verificados; rollback pendiente. Operación: métricas, auditoría, ServiceDown y recuperación verificadas; dashboard visual pendiente. Portfolio: documentación actualizada, PDF y PPTX generados fuera del repositorio. Presentación: guion listo, video pendiente. No asignar calificación anticipada.
+
+## Cierre técnico — actualización final
+Rollback entre imágenes distintas verificado: ambas health OK y resultado Rollback verified. Ver [evidencia](https://github.com/roquegarciaespinoza-ops/Fase-III-Resultados/blob/main/evidencias/04_rollback_verificado.md). Esta actualización sustituye estados anteriores de rollback pendiente. GitOps bajo demanda, no continuo; dashboard visual no verificado. Pendiente grabación de entrevista y entrega final.
