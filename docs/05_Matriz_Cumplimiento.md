@@ -9,3 +9,6 @@
 
 ## Entrega formal
 ZIP con enlace Git, PDF del pipeline, PDF de operación, portfolio PDF/PPTX y video MP4 o enlace. Evidencias transversales: commits, logs, capturas y versiones. No asignar puntos hasta validar resultados.
+
+## Actualización de cierre
+Pipeline: CI, pruebas, versión, despliegue y reconciliación bajo demanda verificados; rollback pendiente. Operación: métricas, auditoría, ServiceDown y recuperación verificadas; dashboard visual pendiente. Portfolio: documentación actualizada, PDF y PPTX generados fuera del repositorio. Presentación: guion listo, video pendiente. No asignar calificación anticipada.
