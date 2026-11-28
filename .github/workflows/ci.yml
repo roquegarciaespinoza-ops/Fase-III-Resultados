@@ -1,0 +1,33 @@
+name: CI CD simulated
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t vehicular:${{ github.sha }} .
+      - run: docker run --rm vehicular:${{ github.sha }} python -m pytest -q
+      - run: |
+          mkdir -p evidence
+          docker run --rm vehicular:${{ github.sha }} python -m scripts.benchmark > evidence/benchmark.json
+          docker run --rm vehicular:${{ github.sha }} sh -c 'tesseract --version; find /usr/share/tesseract-ocr -name "*.traineddata" -exec sha256sum {} \;' > evidence/model-version.txt
+          docker image inspect vehicular:${{ github.sha }} > evidence/image.json
+      - name: Deploy in ephemeral environment
+        run: |
+          docker run -d --name vehicular -p 127.0.0.1:8000:8000 vehicular:${{ github.sha }}
+          for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 2; done
+          curl -fsS http://localhost:8000/health > evidence/health.json
+          curl -fsS http://localhost:8000/api/demo/placa.png > /tmp/demo.png
+          curl -fsS -F archivo=@/tmp/demo.png http://localhost:8000/api/reconocer > evidence/demo.json
+          curl -fsS http://localhost:8000/metrics > evidence/metrics.txt
+          docker logs vehicular > evidence/service.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ github.sha }}
+          path: evidence/
