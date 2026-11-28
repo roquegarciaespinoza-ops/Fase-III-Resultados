@@ -1,0 +1,37 @@
+name: Rollback validation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/rollback.yml']
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build two revisions
+        run: |
+          mkdir -p evidence
+          git worktree add --detach /tmp/previous 740f0c985363152827415ecdeb42e4ac0f160f98
+          docker build -t vehicular:previous /tmp/previous
+          docker build -t vehicular:current .
+      - name: Deploy and rollback
+        run: |
+          set -euo pipefail
+          export IMAGE=vehicular:current
+          bash deployment/reconcile.sh > evidence/current-health.json
+          docker inspect "$(docker compose -f deployment/compose.yml ps -q app)" --format '{{.Image}}' > evidence/current-id.txt
+          export IMAGE=vehicular:previous
+          bash deployment/reconcile.sh > evidence/rollback-health.json
+          docker inspect "$(docker compose -f deployment/compose.yml ps -q app)" --format '{{.Image}}' > evidence/rollback-id.txt
+          test "$(cat evidence/rollback-id.txt)" = "$(docker image inspect vehicular:previous --format '{{.Id}}')"
+          test "$(cat evidence/current-id.txt)" != "$(cat evidence/rollback-id.txt)"
+          echo "Rollback verified" > evidence/result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rollback-evidence
+          path: evidence/
+      - if: always()
+        run: IMAGE=vehicular:previous docker compose -f deployment/compose.yml down
