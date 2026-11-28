@@ -3,3 +3,6 @@ Git conserva código y configuración declarativa Compose. Actions construye ima
 
 ## Validación de cierre
 CI 5/5, media 36 s. Reconciliación y recuperación verificadas en operación. Nuevo rollback.yml prueba dos revisiones; resultado pendiente. GitOps bajo demanda, no controlador continuo.
+
+## Cierre técnico — actualización final
+Rollback entre imágenes distintas verificado: ambas health OK y resultado Rollback verified. Ver [evidencia](https://github.com/roquegarciaespinoza-ops/Fase-III-Resultados/blob/main/evidencias/04_rollback_verificado.md). Esta actualización sustituye estados anteriores de rollback pendiente. GitOps bajo demanda, no continuo; dashboard visual no verificado. Pendiente grabación de entrevista y entrega final.
