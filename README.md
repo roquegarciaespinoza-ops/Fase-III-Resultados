@@ -35,3 +35,6 @@ Aplicación: http://localhost:8000; Prometheus: http://localhost:9090; Grafana: 
 - [Operación](docs/02_Operacion_Tecnica.md)
 - [Portfolio](docs/03_Portfolio_Estrategico.md)
 - [Model card](models/model-card.md)
+
+## Cierre técnico — actualización final
+Rollback entre imágenes distintas verificado: ambas health OK y resultado Rollback verified. Ver [evidencia](https://github.com/roquegarciaespinoza-ops/Fase-III-Resultados/blob/main/evidencias/04_rollback_verificado.md). Esta actualización sustituye estados anteriores de rollback pendiente. GitOps bajo demanda, no continuo; dashboard visual no verificado. Pendiente grabación de entrevista y entrega final.
