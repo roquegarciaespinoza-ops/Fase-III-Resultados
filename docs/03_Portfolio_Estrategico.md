@@ -3,3 +3,6 @@ ImpulsIA Consulting — control de acceso vehicular. Problema: revisión manual 
 
 ## Resultados de Fase III
 5/5 CI exitosos, 36 s promedio. OCR sintético 4/4; latencia API 112.63 ms y operacional 89.91 ms. Optimización exploratoria 3.03%. Incidente detectado y resuelto. Ver evidencias 01–03. ROI no medido. Rollback pendiente.
+
+## Cierre técnico — actualización final
+Rollback entre imágenes distintas verificado: ambas health OK y resultado Rollback verified. Ver [evidencia](https://github.com/roquegarciaespinoza-ops/Fase-III-Resultados/blob/main/evidencias/04_rollback_verificado.md). Esta actualización sustituye estados anteriores de rollback pendiente. GitOps bajo demanda, no continuo; dashboard visual no verificado. Pendiente grabación de entrevista y entrega final.
