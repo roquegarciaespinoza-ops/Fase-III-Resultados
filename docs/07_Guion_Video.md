@@ -6,3 +6,6 @@
 5. ¿Por qué Tesseract? Reutilización de motor preentrenado y bajo costo de prototipado. ¿Cómo versionamos? Commit, imagen y hash de traineddata. ¿Cómo operamos? Prometheus, Grafana y registros sin matrículas. ¿Cómo optimizamos? Comparación de medianas 115.055 y 111.57 ms; no promover candidato sin ampliar pruebas. ¿Cómo escalamos? Réplicas y pruebas de carga, privacidad y revisión humana. ¿Qué falta? Validación real, autenticación, seguridad física y reconciliación continua.
 6. Cierre: prototipo académico reproducible, no sistema autorizado para operar barreras reales.
 Grabar pantalla y voz en una toma; mostrar repositorio, Actions y resultados. Actualizar guion si se obtienen nuevas evidencias.
+
+## Cierre técnico — actualización final
+Rollback entre imágenes distintas verificado: ambas health OK y resultado Rollback verified. Ver [evidencia](https://github.com/roquegarciaespinoza-ops/Fase-III-Resultados/blob/main/evidencias/04_rollback_verificado.md). Esta actualización sustituye estados anteriores de rollback pendiente. GitOps bajo demanda, no continuo; dashboard visual no verificado. Pendiente grabación de entrevista y entrega final.
