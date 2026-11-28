@@ -1,2 +1,5 @@
 # Operación técnica
 Arquitectura: navegador → FastAPI → Tesseract → padrón ficticio → decisión simulada. Middleware registra ruta, estado y latencia sin matrícula; Prometheus scrapea /metrics y Grafana dispone de fuente configurada. Ejecutar docker compose up --build -d; abrir localhost:8000, :9090 y :3000. Consultar vehicular_requests_total y histogram_quantile(0.95,sum by(le)(rate(vehicular_request_seconds_bucket[1m]))). Alertas propuestas: servicio caído, p95 >2 s, errores 5xx. Probar caída con docker compose stop app y recuperación con start app. No hay notificación externa configurada. Benchmark compara dos estrategias OCR sobre cuatro placas sintéticas; no promover cambios sin validar precisión en datos representativos. Registrar resultados antes/después, no inventar métricas. Mantener puertos privados y revisión humana.
+
+## Resultados operacionales
+Prometheus UP cada 5 s; Grafana 11.5.2 database ok; ServiceDown firing y después lista vacía. OCR 89.91 ms. Benchmark 4/4 ambas estrategias, mediana 115.055 vs 111.57 ms (3.03%); conservar baseline. No se verificó dashboard visual ni notificación externa.
