@@ -1,0 +1,3 @@
+# Validación operacional — 28 noviembre 2026
+
+Fuente: ZIP de operación aportado por el usuario, siete archivos inspeccionados. reconcile.log y recovery.log: status ok, modo académico, tesseract-baseline. targets.json: Prometheus UP, intervalo 5 s, sin error. grafana.json: 11.5.2, database ok. demo.json: 1234ABC, SIMULACION_AUTORIZADO, 89.91 ms. alerts-firing.json: ServiceDown firing, activeAt 2026-11-28T20:27:16.353601118Z. alerts-recovered.json: lista vacía. Se demuestra recuperación del servicio y resolución de alerta; no rollback entre versiones, ni dashboard visual, ni reconciliación continua. La latencia puntual no demuestra mejora causal. Entorno simulado.
