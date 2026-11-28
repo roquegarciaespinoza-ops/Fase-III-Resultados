@@ -1,0 +1,12 @@
+groups:
+  - name: vehicular
+    rules:
+      - alert: ServiceDown
+        expr: up{job="vehicular"} == 0
+        for: 15s
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(vehicular_request_seconds_bucket{route="/api/reconocer"}[1m]))) > 2
+        for: 30s
+      - alert: ServerErrors
+        expr: sum(rate(vehicular_requests_total{status=~"5.."}[1m])) > 0
+        for: 15s
